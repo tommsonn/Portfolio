@@ -64,7 +64,6 @@ function Projects() {
     }
   ];
 
-  // Sort projects - featured ones come first
   const sortedProjects = [...projects].sort((a, b) => {
     if (a.featured && !b.featured) return -1;
     if (!a.featured && b.featured) return 1;
@@ -72,95 +71,75 @@ function Projects() {
   });
 
   return (
-    <section className="py-24 bg-gradient-to-b from-white to-gray-50 dark:from-gray-800 dark:to-gray-900" id="projects">
+    <section
+      className="py-24 bg-gradient-to-b from-white to-slate-50 dark:from-[#0A1F2E] dark:to-[#061520] transition-colors duration-300"
+      id="projects"
+    >
       <div className="max-w-[1280px] mx-auto px-8">
-        <h2 className="text-5xl font-extrabold text-center mb-16 relative text-gray-900 dark:text-white">
+        <h2 className="text-5xl font-extrabold text-center mb-16 relative text-slate-900 dark:text-white">
           My Projects
-          <span className="block w-[100px] h-1 bg-gradient-to-r from-blue-600 to-purple-600 mt-4 mx-auto rounded-full"></span>
+          <span className="block w-[100px] h-1 bg-gradient-to-r from-[#2DD4BF] to-[#0D9488] mt-4 mx-auto rounded-full"></span>
         </h2>
-        
-        {/* Featured Badge */}
+
         <div className="text-center mb-8">
-          <span className="inline-block bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-2 rounded-full text-sm font-semibold shadow-lg">
+          <span className="inline-block bg-gradient-to-r from-[#2DD4BF] to-[#0D9488] text-[#061520] px-6 py-2 rounded-full text-sm font-semibold shadow-lg">
             ⭐ Featured Projects
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {sortedProjects.map((project, index) => (
-            <div 
-              key={index} 
-              className="group relative bg-white dark:bg-gray-800 rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl flex flex-col h-full"
+            <div
+              key={index}
+              className="group relative bg-white dark:bg-[#0F2533] rounded-2xl overflow-hidden border border-slate-200 dark:border-[#1E3A4A] transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl flex flex-col h-full"
             >
-              {/* Gradient Border on Hover */}
-              <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-0 group-hover:opacity-30 transition-opacity duration-300"></div>
-              
-              <div className="relative h-[250px] overflow-hidden bg-gray-100 dark:bg-gray-700 flex-shrink-0">
+              <div className="absolute -inset-0.5 bg-gradient-to-r from-[#2DD4BF] to-[#0D9488] rounded-2xl blur opacity-0 group-hover:opacity-30 transition-opacity duration-300"></div>
+
+              <div className="relative h-[250px] overflow-hidden bg-slate-100 dark:bg-[#112A3A] flex-shrink-0">
                 <img
                   src={project.image}
                   alt={project.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  onError={(e) => {
-                    e.target.src = 'https://via.placeholder.com/600x400?text=No+Image';
-                  }}
+                  onError={(e) => { e.target.src = 'https://via.placeholder.com/600x400?text=No+Image'; }}
                 />
-                
-                {/* Overlay with Actions */}
-                <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center p-6">
+
+                <div className="absolute inset-0 bg-gradient-to-t from-[#061520] via-[#061520]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center p-6">
                   <div className="flex gap-3">
                     {project.link !== '#' && (
-                      <a 
-                        href={project.link} 
-                        target="_blank" 
-                        rel="noopener noreferrer" 
-                        className="bg-white text-gray-900 p-3 rounded-full hover:bg-blue-600 hover:text-white transition-all duration-300 transform hover:scale-110"
-                      >
+                      <a href={project.link} target="_blank" rel="noopener noreferrer" className="bg-white text-[#061520] p-3 rounded-full hover:bg-[#2DD4BF] transition-all duration-300 transform hover:scale-110">
                         <ExternalLink className="w-5 h-5" />
                       </a>
                     )}
                     {project.github !== '#' && (
-                      <a 
-                        href={project.github} 
-                        target="_blank" 
-                        rel="noopener noreferrer" 
-                        className="bg-white text-gray-900 p-3 rounded-full hover:bg-purple-600 hover:text-white transition-all duration-300 transform hover:scale-110"
-                      >
+                      <a href={project.github} target="_blank" rel="noopener noreferrer" className="bg-white text-[#061520] p-3 rounded-full hover:bg-[#0D9488] hover:text-white transition-all duration-300 transform hover:scale-110">
                         <Github className="w-5 h-5" />
                       </a>
                     )}
                   </div>
                 </div>
 
-                {/* Live Demo Badge - Top Left */}
                 {project.liveDemo && project.link !== '#' && (
                   <div className="absolute top-4 left-4 z-10">
-                    <span className="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg">
+                    <span className="bg-gradient-to-r from-[#10B981] to-[#059669] text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg">
                       Live Demo
                     </span>
                   </div>
                 )}
               </div>
 
-              {/* Content - Full visibility */}
               <div className="p-6 flex flex-col flex-grow">
-                <h3 className="text-xl font-bold mb-2 text-gray-900 dark:text-white flex items-center gap-2">
+                <h3 className="text-xl font-bold mb-2 text-slate-900 dark:text-white flex items-center gap-2">
                   {project.title}
-                  {project.featured && (
-                    <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-                  )}
+                  {project.featured && <span className="w-2 h-2 bg-[#2DD4BF] rounded-full animate-pulse"></span>}
                 </h3>
-                
-                {/* Full description - no truncation */}
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                  {project.description}
-                </p>
-                
-                {/* All tags visible */}
+
+                <p className="text-sm text-slate-600 dark:text-[#94A3B8] mb-4">{project.description}</p>
+
                 <div className="flex flex-wrap gap-2 mt-auto">
                   {project.tags.map((tag, i) => (
-                    <span 
-                      key={i} 
-                      className="px-2 py-1 bg-gradient-to-r from-blue-100 to-purple-100 dark:from-blue-900/30 dark:to-purple-900/30 text-blue-600 dark:text-blue-400 rounded-lg text-xs font-medium"
+                    <span
+                      key={i}
+                      className="px-2 py-1 bg-[#2DD4BF]/10 text-[#0D9488] dark:text-[#5EEAD4] border border-[#2DD4BF]/20 rounded-lg text-xs font-medium"
                     >
                       {tag}
                     </span>
